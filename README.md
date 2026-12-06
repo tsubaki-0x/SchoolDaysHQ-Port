@@ -3,6 +3,11 @@
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-chibi-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-chibi-light.png" />
     <img src="docs/images/hero-chibi-dark.png" width="210" alt="School Days HQ" />
+  </picture><br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/signature-suzu-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/signature-suzu-light.png" />
+    <img src="docs/images/signature-suzu-dark.png" width="145" alt="Suzu" />
   </picture>
 </p>
 
@@ -208,3 +213,21 @@ Updating the game folder or app package preserves your saves (`Save/`, `GlobalFl
 - **Third-Party Notices:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the unified `licenses/` folder shipped inside every release ZIP (SDL3, SDL3_ttf, FFmpeg, libass, FreeType, FriBidi, HarfBuzz, json-c, libiconv, libpng, zlib, Brotli, bzip2, PlutoVG, PlutoSVG, Anime4K, ArtCNN, and Discord Social SDK notices on Android).
 
 </details>
+
+---
+
+### Author's Note &amp; Credits
+
+This port is the result of a long, personal labor of love maintained by **Suzu** ([`@tsubaki-0x`](https://github.com/tsubaki-0x)).
+
+Bringing *School Days HQ* natively to Windows, macOS, Linux, Android, and iOS took countless hours of reverse-engineering, debugging, testing, and refining every detail — from animations, video/audio timing, Replay, RouteMap, BackLog, and `Config.DAT` persistence to multilingual launcher ergonomics, forced subtitles, L&times;H compatibility, upscaling, and Discord Rich Presence. Every decision along the way was guided by a single goal: **deep respect and fidelity to the original game**, so it can be experienced cleanly and faithfully on modern hardware for years to come.
+
+Thank you to everyone who enjoys, tests, and shares appreciation for this project — and special thanks to **[Ruaneri Portela](https://github.com/Ruaneri-Portela/Kotonoha)** for creating the Kotonoha Engine foundation that made this cross-platform journey possible.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/signature-suzu-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/signature-suzu-light.png" />
+    <img src="docs/images/signature-suzu-dark.png" width="115" alt="— Suzu" />
+  </picture>
+</p>
