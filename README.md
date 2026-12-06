@@ -90,7 +90,7 @@ Select your platform below to expand the step-by-step instructions:
 </details>
 
 <details>
-<summary><strong>Linux (<code>x86_64</code> &amp; <code>arm64</code>)</strong> — glibc 2.39+, X11/Wayland, OpenGL &amp; MPV/GLSL</summary>
+<summary><strong>Linux (<code>x86_64</code> &amp; <code>arm64</code>)</strong> — glibc 2.35+, PipeWire/PulseAudio/ALSA, Wayland/X11, OpenGL &amp; MPV/GLSL</summary>
 
 1. Download the build matching your CPU from [All downloads](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest):
    - PC / Steam Deck / Intel &amp; AMD: **`SchoolDaysHQ-v1.00-Linux-x86_64-DIST.zip`**
@@ -101,6 +101,7 @@ Select your platform below to expand the step-by-step instructions:
    cd SchoolDaysHQ-v1.00-Linux-x86_64-DIST
    ```
    - Runtime assets, window icon, and the Display Options overlay are embedded directly inside the `SchoolDays` ELF64 binary (zero exposed `assets/` or `overlay/` directories; relative `$ORIGIN/libs` `RUNPATH`).
+   - Universal cross-distro portability: built on `glibc 2.35+` (Arch, Fedora, Ubuntu 22.04+, Debian 12+, Mint 21+, SteamOS, etc.) with PipeWire, PulseAudio, ALSA, JACK, sndio, OSS, native Wayland (`libdecor`), and full X11 loaded dynamically via `dlopen()` (plus automatic silent fallback if no audio device is present).
 3. Copy your original **`Packs/`** folder (29 `.GPK` files + optional [`LxH.GPK`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest/download/LxH.GPK) inside `Packs/`) beside the `SchoolDays` executable.
 4. *(Optional)* Register the desktop entry and official application icons in `~/.local/share`:
    ```bash
@@ -175,7 +176,7 @@ Select your platform below to expand the step-by-step instructions:
 | **Windows** | `x86_64` | `SchoolDaysHQ-v1.00-Windows-x86_64-DIST.zip` | D3D11, D3D12, OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in `.exe` · Retail icon | Windows IPC (`DiscordWindows.cpp`) | Verified on Windows x64 + MSVC CTest |
 | **Android** | `arm64-v8a` | `SchoolDaysHQ-v1.00-Android-arm64-v8a-DIST.{apk,zip}` | OpenGL ES, Software · Linear, Auto, None | Embedded in APK · Retail icon | Discord Social SDK `1.11.24259` | Signed APK (`5fd02870...`); hardware QA baseline |
 | **macOS** | `arm64`, `x86_64` | `SchoolDaysHQ-v1.00-macOS-{arm64,x86_64}-DIST.zip` | Metal, OpenGL, Software · MetalFX, MPV/GLSL, Linear, Auto, None | Embedded in Mach-O (`KTNH_ASSETS_V1`) · 1024px `.icns` retail icon | Desktop IPC | CI built + Apple `codesign --verify --deep --strict` PASS; live Mac 29-GPK QA pending |
-| **Linux** | `x86_64`, `arm64` | `SchoolDaysHQ-v1.00-Linux-{x86_64,arm64}-DIST.zip` | OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in ELF64 (`KTNH_ASSETS_V1`) · Retail hicolor icons | POSIX `AF_UNIX` IPC (native/Flatpak/Snap) | CI built + CTests + `AF_UNIX` lifecycle + Xvfb/Mesa PASS; live desktop + real Discord QA pending |
+| **Linux** | `x86_64`, `arm64` | `SchoolDaysHQ-v1.00-Linux-{x86_64,arm64}-DIST.zip` | OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in ELF64 (`KTNH_ASSETS_V1`) · Retail hicolor icons | POSIX `AF_UNIX` IPC (native/Flatpak/Snap) | CI built (`glibc 2.35+`, dlopen PipeWire/Pulse/ALSA/Wayland/X11 audit + CTests + `AF_UNIX` + Xvfb/Mesa PASS); live desktop QA pending |
 | **iOS** | `arm64` | `SchoolDaysHQ-v1.00-iOS-arm64-DIST.zip` | Metal, Software · MetalFX (iOS 16+), Linear, Auto, None | Bundled in `.app` · 6 retail AppIcon sizes | Backend ready (public CI omits proprietary SDK) | CI built + booted iPhone 17 Pro Simulator smoke PASS; signed physical device QA pending |
 
 See [`docs/BUILD-AUDIT.md`](docs/BUILD-AUDIT.md) for full technical audit details, CI run IDs, binary verification evidence, and open hardware QA gates.
@@ -209,7 +210,7 @@ Updating the game folder or app package preserves your saves (`Save/`, `GlobalFl
   ```
 
 #### Source Code &amp; Licenses
-- **Engine &amp; Port Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `fcd0c940`) — MIT License ([`LICENSE`](LICENSE)).
+- **Engine &amp; Port Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `df865f10`) — MIT License ([`LICENSE`](LICENSE)).
 - **Third-Party Notices:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the unified `licenses/` folder shipped inside every release ZIP (SDL3, SDL3_ttf, FFmpeg, libass, FreeType, FriBidi, HarfBuzz, json-c, libiconv, libpng, zlib, Brotli, bzip2, PlutoVG, PlutoSVG, Anime4K, ArtCNN, and Discord Social SDK notices on Android).
 
 </details>
