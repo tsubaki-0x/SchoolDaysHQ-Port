@@ -12,7 +12,7 @@
 
 <p align="center">
   <strong>Cross-platform C++17 port of <em>School Days HQ v1.02</em> powered by the Kotonoha Engine.</strong><br />
-  Native builds for Windows, macOS, Linux, Android, and iOS — featuring a 5-language launcher, modern GPU upscaling, forced ASS subtitles, L&times;H support, and Discord Rich Presence.
+  Clean player builds (DIST) for Windows, macOS, Linux, Android, and iOS — featuring a 5-language launcher, modern GPU upscaling, forced ASS subtitles, L&times;H support, and Discord Rich Presence.
 </p>
 
 <p align="center">
@@ -39,18 +39,20 @@
 
 This port was built using **[Kotonoha](https://github.com/tsubaki-0x/Kotonoha)** (based on [Ruaneri-Portela/Kotonoha](https://github.com/Ruaneri-Portela/Kotonoha)), a modern modular **C++17 visual novel engine** built on **SDL3**, **Dear ImGui**, **FFmpeg**, and **libass**. Rather than relying on Windows emulation or Wine/Proton, Kotonoha reimplements the original game's virtual filesystem, GPK archive reader, animated video/audio pipeline, choices/flags, Replay, RouteMap, BackLog, and Save/Load system natively across desktop and mobile platforms.
 
+All releases here are **clean distribution (`DIST`) player builds** — booting directly into the original game presentation with no engine splash screen or debug overlays.
+
 > **Required game data:** Original commercial **School Days HQ v1.02** data (`Packs/` containing the 29 retail `.GPK` files) is **not** included in the build packages. Supply your own legally obtained `Packs/` folder; the optional `LxH.GPK` add-on is available directly in the [latest release](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest).
 
 ---
 
-### Installation & How to Play
+### Installation &amp; How to Play
 
 Select your platform below to expand the step-by-step instructions:
 
 <details>
 <summary><strong>Windows (x86_64)</strong> — Extract, drop <code>Packs/</code>, and play</summary>
 
-1. Download **`SchoolDaysHQ-v1.00-Windows-x86_64-DIST.zip`** (or `DEV` for diagnostics) and extract the entire folder (e.g. `C:\Games\SchoolDaysHQ\`).
+1. Download **`SchoolDaysHQ-v1.00-Windows-x86_64-DIST.zip`** and extract the entire folder (e.g. `C:\Games\SchoolDaysHQ\`).
    - Keep `SchoolDays.exe`, the 4 bundled DLLs (`kotonoha.dll`, `imgui.dll`, `SDL3.dll`, `SDL3_ttf.dll`), `game-assets/`, and `translations/` together.
    - Runtime assets and the Display Options overlay are embedded directly inside `SchoolDays.exe` (no external `assets/` folder is needed).
 2. Copy your original **`Packs/`** folder (the 29 retail `.GPK` files) right next to `SchoolDays.exe`.
@@ -106,14 +108,11 @@ Select your platform below to expand the step-by-step instructions:
 </details>
 
 <details>
-<summary><strong>Android (<code>arm64-v8a</code>)</strong> — Signed APK, auto-provisioning (DIST) &amp; Discord Social SDK</summary>
+<summary><strong>Android (<code>arm64-v8a</code>)</strong> — Signed APK, auto-provisioning &amp; Discord Social SDK</summary>
 
-1. Download and install **`SchoolDaysHQ-v1.00-Android-arm64-v8a-DIST.apk`** (or download the full `.zip` package containing the APK + manual fallback `SchoolDaysHQ/` folder + `licenses/`).
-   - `DEV` (`me.hirameki.kotonoha.schooldays`) and `DIST` (`me.hirameki.kotonoha.schooldays.dist`) have independent Application IDs and can be installed side by side.
-2. **First launch:**
-   - **DIST:** grant storage access when prompted; the app automatically provisions the 219 approved files (`game-assets/` + `translations/`) into `Download/SchoolDaysHQ/` using copy-if-missing (never overwriting your edits).
-   - **DEV:** automatic provisioning is disabled; extract the `SchoolDaysHQ/` folder from the DEV `.zip` into `Download/SchoolDaysHQ/` (or pick any folder in the **Files** tab).
-3. Copy your original **`Packs/`** folder (29 `.GPK` files + optional [`LxH.GPK`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest/download/LxH.GPK) inside `Packs/`) into `Download/SchoolDaysHQ/Packs/` (or the folder selected in the **Files** tab).
+1. Download and install **`SchoolDaysHQ-v1.00-Android-arm64-v8a-DIST.apk`** (or download `SchoolDaysHQ-v1.00-Android-arm64-v8a-DIST.zip` containing the APK + manual fallback `SchoolDaysHQ/` folder + `licenses/`).
+2. **First launch:** grant storage access when prompted; the app automatically provisions the 219 approved files (`game-assets/` + `translations/`) into `Download/SchoolDaysHQ/` using copy-if-missing (never overwriting your edits).
+3. Copy your original **`Packs/`** folder (29 `.GPK` files + optional [`LxH.GPK`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest/download/LxH.GPK) inside `Packs/`) into `Download/SchoolDaysHQ/Packs/` (or any folder selected in the **Files** tab).
 4. Open **School Days HQ** (portrait launcher with 5 UI languages; gameplay runs in landscape `FULL` / `16:9` with native touch gestures).
    - **Discord Rich Presence** (opt-in under **Options &rarr; General**) uses the bundled official **Discord Social SDK 1.11.24259** and connects to the Discord Android app.
    - When updating later, install over the existing APK **without uninstalling** to preserve saves.
@@ -123,7 +122,7 @@ Select your platform below to expand the step-by-step instructions:
 <details>
 <summary><strong>iOS / iPadOS (<code>arm64</code>)</strong> — Unsigned IPA &amp; Xcode Simulator bundle (iOS 15.0+)</summary>
 
-1. Download **`SchoolDaysHQ-v1.00-iOS-arm64-DIST.zip`** (or `DEV`) from [All downloads](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest).
+1. Download **`SchoolDaysHQ-v1.00-iOS-arm64-DIST.zip`** from [All downloads](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest).
    - Inside the ZIP:
      - `SchoolDaysHQ-v1.00-iOS-arm64-DIST-unsigned.ipa` — **unsigned** `arm64` device package.
      - `Simulator/SchoolDaysHQ-v1.00-iOS-arm64-DIST-simulator.zip` — ready-to-run `arm64` app bundle for Xcode Simulator on macOS.
@@ -131,7 +130,7 @@ Select your platform below to expand the step-by-step instructions:
 2. **Signing (required for physical iPhone/iPad):** the `.ipa` is intentionally unsigned (`CODE_SIGNING_ALLOWED=NO`). Sign and install it using your own Apple account via **Xcode**, **Apple Configurator**, **AltStore**, **SideStore**, or **Sideloadly**.
 3. **Providing `Packs/` &amp; `LxH.GPK`:**
    - Place your original **`Packs/`** folder (29 `.GPK` files + optional [`LxH.GPK`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest/download/LxH.GPK)) inside the iOS **Files** app at **`On My iPhone/iPad > School Days HQ > Packs`**, **or** pick an external folder in the native SwiftUI launcher's **Files** tab (`UIDocumentPicker` security-scoped bookmark, no full duplication needed).
-   - **DIST** auto-provisions the 219 `game-assets/` + `translations/` files into `Documents/SchoolDaysHQ/` on first launch (copy-if-missing); **DEV** uses manual copy or picker.
+   - The app automatically provisions the 219 `game-assets/` + `translations/` files into `Documents/SchoolDaysHQ/` on first launch (copy-if-missing, preserving user edits).
 4. **Discord Rich Presence note for iOS:** the native OAuth2 + PKCE backend (`DiscordIOS.mm`), Keychain token storage, URL scheme (`discord-1575710571171684434`), and launcher UI toggle are implemented, but public-CI builds omit the proprietary `discord_partner_sdk.xcframework`. Rebuilding on macOS or via private CI secrets enables live iOS Discord RPC.
 
 </details>
@@ -163,22 +162,16 @@ Select your platform below to expand the step-by-step instructions:
 </details>
 
 <details>
-<summary><strong>DEV vs DIST, Complete 14-Build Matrix &amp; Verification Audit</strong></summary>
+<summary><strong>Complete Build Matrix &amp; Verification Audit</strong></summary>
 
-#### DEV vs DIST Variants
-| Variant | Target Audience | Kotonoha Splash | DebugOverlay &amp; DEV CLI Flags | Source Branch (`tsubaki-0x/Kotonoha`) |
-|---|---|---|---|---|
-| **DIST** *(Recommended)* | Players | **Removed** (`EngineSplashCompiled = false`, `SPLASH.PNG` excluded) — boots straight into the original game logo | Compiled out | `hybrid` @ `fcd0c940` |
-| **DEV** | QA / Developers | Retained (`SPLASH.PNG` included) | Enabled (`--node`, `--mcp`, `--dump-ktrf`, DebugOverlay) | `dev` @ `70819453` |
-
-#### Release Package Matrix (v1.00 — 14 Packages + 2 Standalone APKs + `LxH.GPK`)
-| Platform | Arch | Variants | Renderers / Upscalers | Assets &amp; Icon | Discord RPC | Current Verification Status |
+#### Release Package Matrix (v1.00 — 7 DIST Packages + Standalone Android APK + `LxH.GPK`)
+| Platform | Arch | Package | Renderers / Upscalers | Assets &amp; Icon | Discord RPC | Current Verification Status |
 |---|---|---|---|---|---|---|
-| **Windows** | `x86_64` | `DIST`, `DEV` | D3D11, D3D12, OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in `.exe` · Retail icon | Windows IPC (`DiscordWindows.cpp`) | Verified on Windows x64 + MSVC CTest |
-| **Android** | `arm64-v8a` | `DIST`, `DEV` | OpenGL ES, Software · Linear, Auto, None | Embedded in APK · Retail icon | Discord Social SDK `1.11.24259` | Signed APK (`5fd02870...`); hardware QA baseline |
-| **macOS** | `arm64`, `x86_64` | `DIST`, `DEV` | Metal, OpenGL, Software · MetalFX, MPV/GLSL, Linear, Auto, None | Embedded in Mach-O (`KTNH_ASSETS_V1`) · 1024px `.icns` retail icon | Desktop IPC | CI built + Apple `codesign --verify --deep --strict` PASS; live Mac 29-GPK QA pending |
-| **Linux** | `x86_64`, `arm64` | `DIST`, `DEV` | OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in ELF64 (`KTNH_ASSETS_V1`) · Retail hicolor icons | POSIX `AF_UNIX` IPC (native/Flatpak/Snap) | CI built + CTests + `AF_UNIX` lifecycle + Xvfb/Mesa PASS; live desktop + real Discord QA pending |
-| **iOS** | `arm64` | `DIST`, `DEV` | Metal, Software · MetalFX (iOS 16+), Linear, Auto, None | Bundled in `.app` · 6 retail AppIcon sizes | Backend ready (public CI omits proprietary SDK) | CI built + booted iPhone 17 Pro Simulator `--ios-selftest` PASS; signed physical device QA pending |
+| **Windows** | `x86_64` | `SchoolDaysHQ-v1.00-Windows-x86_64-DIST.zip` | D3D11, D3D12, OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in `.exe` · Retail icon | Windows IPC (`DiscordWindows.cpp`) | Verified on Windows x64 + MSVC CTest |
+| **Android** | `arm64-v8a` | `SchoolDaysHQ-v1.00-Android-arm64-v8a-DIST.{apk,zip}` | OpenGL ES, Software · Linear, Auto, None | Embedded in APK · Retail icon | Discord Social SDK `1.11.24259` | Signed APK (`5fd02870...`); hardware QA baseline |
+| **macOS** | `arm64`, `x86_64` | `SchoolDaysHQ-v1.00-macOS-{arm64,x86_64}-DIST.zip` | Metal, OpenGL, Software · MetalFX, MPV/GLSL, Linear, Auto, None | Embedded in Mach-O (`KTNH_ASSETS_V1`) · 1024px `.icns` retail icon | Desktop IPC | CI built + Apple `codesign --verify --deep --strict` PASS; live Mac 29-GPK QA pending |
+| **Linux** | `x86_64`, `arm64` | `SchoolDaysHQ-v1.00-Linux-{x86_64,arm64}-DIST.zip` | OpenGL, Software · MPV/GLSL, Linear, Auto, None | Embedded in ELF64 (`KTNH_ASSETS_V1`) · Retail hicolor icons | POSIX `AF_UNIX` IPC (native/Flatpak/Snap) | CI built + CTests + `AF_UNIX` lifecycle + Xvfb/Mesa PASS; live desktop + real Discord QA pending |
+| **iOS** | `arm64` | `SchoolDaysHQ-v1.00-iOS-arm64-DIST.zip` | Metal, Software · MetalFX (iOS 16+), Linear, Auto, None | Bundled in `.app` · 6 retail AppIcon sizes | Backend ready (public CI omits proprietary SDK) | CI built + booted iPhone 17 Pro Simulator smoke PASS; signed physical device QA pending |
 
 See [`docs/BUILD-AUDIT.md`](docs/BUILD-AUDIT.md) for full technical audit details, CI run IDs, binary verification evidence, and open hardware QA gates.
 
@@ -195,7 +188,7 @@ Updating the game folder or app package preserves your saves (`Save/`, `GlobalFl
 | **Windows** | `%APPDATA%\Kotonoha\schooldays\` |
 | **macOS** | `~/Library/Application Support/Kotonoha/schooldays/` |
 | **Linux** | `$XDG_DATA_HOME/Kotonoha/schooldays/` (default `~/.local/share/Kotonoha/schooldays/`) |
-| **Android** | `Android/data/me.hirameki.kotonoha.schooldays[.dist]/files/` + selected game folder |
+| **Android** | `Android/data/me.hirameki.kotonoha.schooldays.dist/files/` + selected game folder |
 | **iOS / iPadOS** | App Container `Documents/Kotonoha/schooldays/` (visible in the Files app) |
 
 #### Verifying Release Integrity (`SHA256SUMS.txt`)
@@ -211,7 +204,7 @@ Updating the game folder or app package preserves your saves (`Save/`, `GlobalFl
   ```
 
 #### Source Code &amp; Licenses
-- **Engine &amp; Port Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`dev` / `hybrid`) — MIT License ([`LICENSE`](LICENSE)).
+- **Engine &amp; Port Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `fcd0c940`) — MIT License ([`LICENSE`](LICENSE)).
 - **Third-Party Notices:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the unified `licenses/` folder shipped inside every release ZIP (SDL3, SDL3_ttf, FFmpeg, libass, FreeType, FriBidi, HarfBuzz, json-c, libiconv, libpng, zlib, Brotli, bzip2, PlutoVG, PlutoSVG, Anime4K, ArtCNN, and Discord Social SDK notices on Android).
 
 </details>
