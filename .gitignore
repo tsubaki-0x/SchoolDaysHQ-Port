@@ -1,0 +1,10 @@
+# Never commit release binaries or game archives to Git history;
+# all distribution archives belong in GitHub Releases.
+*.zip
+*.apk
+*.ipa
+*.gpk
+*.GPK
+*.sha256
+.DS_Store
+Thumbs.db
