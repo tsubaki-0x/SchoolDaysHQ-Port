@@ -1,6 +1,26 @@
-# Changelog — School Days HQ v1.02 (Kotonoha Port v1.00)
+# Changelog — School Days HQ v1.02 (Kotonoha Port)
 
-All notable updates published to the [`v1.00`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.00) clean player (`DIST`) builds are documented in this file.
+All notable releases of the clean player (`DIST`) builds are documented in this file following [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning 2.0.0](https://semver.org/).
+
+Starting with [`v1.0.1`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.0.1), every binary update ships under a new immutable SemVer release tag; earlier [`v1.00`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.00) remains archived as-is.
+
+---
+
+## [Unreleased]
+
+---
+
+## [v1.0.1] — 2026-12-07
+
+**Release:** [`v1.0.1`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.0.1) · **Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `9330a691`) · **Platforms updated:** Windows (`x86_64`), Android (`arm64-v8a`), macOS (`arm64`, `x86_64`), Linux (`x86_64`, `arm64`), iOS (`arm64`).
+
+### Fixed
+- **Desktop launcher Options dropdown contrast (`Windows`, `Linux`, `macOS`) ([#1](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/issues/1)):** fixed dark-on-dark unreadable dropdown menus inside the launcher **Options** tabs (`Display`, `Graphics`, `General`, `Language`) where `ImGuiCol_PopupBg` inherited Kotonoha's dark engine theme behind dark Options text (`~1.06:1` contrast). All Options popups, active frames, hovered/selected/active combo items, checkmarks, sliders, scrollbars, separators, and popup borders now use a unified light School Days palette (`>= 10:1` WCAG AAA contrast on dropdown popups), guarded by the new automated `SchoolDays.LauncherTheme` CTest.
+- **Android launcher Spinner & theme contrast (`arm64-v8a`):** added a dedicated light `Theme.SchoolDays.Setup` (`Theme.Material3.Light.NoActionBar`) and explicit dark-ink-on-white Spinner layouts (`sd_spinner_item.xml`, `sd_spinner_dropdown_item.xml`) so dropdowns and setup dialogs stay legible across all OEM/Dark Mode themes (including Xiaomi HyperOS).
+- **iOS launcher Dark Mode contrast (`arm64`):** locked `SchoolDaysIOSLauncherView` to `.preferredColorScheme(.light)` so `brandInk` headings, `Picker` dropdowns, and `Menu` sheets remain high-contrast when iOS System Dark Mode is active.
+
+### Changed
+- **Unified Semantic Versioning (`1.0.1`) across all 5 platforms:** synchronized package names, Windows PE `VS_VERSION_INFO` (`1.0.1`), macOS `CFBundleShortVersionString` (`1.0.1`), iOS `MARKETING_VERSION = 1.0.1` / `CURRENT_PROJECT_VERSION = 1000100`, and Android `versionName = 1.0.1-dist` / `versionCode = 1000100` (preserving the exact same Android signing key `5fd02870...` for seamless in-place upgrades without losing saves).
 
 ---
 
