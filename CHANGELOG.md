@@ -1,0 +1,63 @@
+# Changelog — School Days HQ v1.02 (Kotonoha Port v1.00)
+
+All notable updates published to the [`v1.00`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.00) clean player (`DIST`) builds are documented in this file.
+
+---
+
+## [v1.00 — Update 2] — 2026-12-07
+
+**Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `6505ed93`) · **Platforms updated:** Windows (`x86_64`), Android (`arm64-v8a`), macOS (`arm64`, `x86_64`), Linux (`x86_64`, `arm64`), iOS (`arm64`).
+
+### OP/ED Forced Subtitles & Localization ([#1](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/issues/1))
+- **Universal OP/ED subtitle sync fix:** OP/ED forced `.ass` subtitles now track the active scene's story clock (`elapsed`) instead of an independent wall-clock timer — staying synchronized across **Pause**, opening **Options / Save / Load / RouteMap / Exit** without pausing, **fast-forward / acceleration (`2x`–`32x`)**, **seek / rewind**, and **video buffering**.
+- **Localized OP credits across all non-Portuguese languages:** replaced leftover Portuguese credits across all **165** non-PT `.ass` forced subtitle files (`en/`, `es/`, `ru/`, `zh-CN/`, and root legacy `en`), with automated zero-leak verification across every release package and the Android auto-provisioning payload.
+
+### Cross-Platform Runtime, Audio, Video & Upscaler Hardening
+- **Audio/video lifecycle & null-safety:** added `try/catch`, `isOpen()`, and null-channel guards across launcher title BGM and gameplay audio/video playback, paused media during `waitForDueMedia` and backgrounding (`pauseForBackground`/`resumeFromBackground`), fixed WMV-to-WMV handoff prematurely closing incoming movie subtitles, and added defensive unity gain checks to prevent volume squaring on fullscreen/settings toggles.
+- **Upscaler & GPU rendering:** eliminated double MPV/MetalFX upscaling passes and synchronous GPU readback stalls on composite/ABC overlay paths; added `SDL_EVENT_RENDER_DEVICE_RESET` and `SDL_EVENT_RENDER_TARGETS_RESET` recovery.
+- **Input, menus & timing:** restored gameplay handoff when cancelling Exit via `ESC` or on panel render failure, gated `ReturnToTitle` shortcut while in end mode, clamped frame `delta <= 0.10s` universally, removed `speed > 1.0` restriction on `SetSELECT` arrival clamping, and paused the title movie clock while modals or background state are active.
+- **Saves, config & archive durability:** switched `Config.DAT` and `Save/` slot writes to atomic replacement, added automatic `.corrupt` backup + clean defaults recovery if `Config.DAT` is damaged, hardened Replay availability scan against a single corrupt save slot, bounded `FlgH` entry counts, replaced upfront GPK `InflateExact` pre-allocation with bounded 64 KiB chunked inflation (512 MiB cap), and fixed a 32-bit unsigned overflow check in window ICO parsing.
+
+### Platform-Specific Improvements
+- **Windows (`x86_64`):**
+  - Embedded Win32 `<activeCodePage>UTF-8</activeCodePage>` application manifest in `SchoolDays.exe` to prevent non-ASCII path issues on Windows 10 1903+ / Windows 11.
+  - Restricted the launcher renderer picker to vetted backends (`OpenGL`, `Direct3D 12`, `Direct3D 11`, `Software`) with automatic startup renderer fallback (`Automatic` → `Software` without VSync) and disabled VSync automatically when selecting `Software`.
+  - Fixed shutdown ordering so the SDL window closes before joining the `DiscordPresence` worker thread.
+- **Linux (`x86_64` & `arm64`):**
+  - Fixed launcher window icon and localized window title not applying on initial open.
+  - Mapped `General → FULL` mode to Borderless fullscreen, added automatic startup renderer fallback, and enabled case-insensitive `Packs/` and `translations/` directory discovery.
+- **macOS (`arm64` & `x86_64`):**
+  - Bundled `school-days-hq.ktnroute` and `styles.ass` inside `SchoolDays.app/Contents/Resources/game-assets/` so the app bundle remains self-contained even if moved.
+  - Enabled native desktop error dialogs, sibling `Packs/` auto-discovery beside `SchoolDays.app`, `--no-launcher` display seeding, and 4:3 presentation height scaling.
+- **Android (`arm64-v8a`):**
+  - Added case-insensitive SAF folder/file lookup and moved staged SAF sessions to `getNoBackupFilesDir()` to prevent OS cache eviction during long playthroughs.
+  - Fixed launcher `MediaPlayer` leak on failed `prepare()` and added `resumed` lifecycle guard so async SAF BGM cannot overlap gameplay.
+  - Hardened 219-file auto-provisioning (`includeEmptyDirs = false`, empty-directory handling, 0-byte leftover replacement, non-fatal fallback), preserved ISO-8859-1 / `\r` lines in `Config.DAT` with corrupt backup, added full `android:configChanges` on `GameActivity` and `SchoolDaysSetup`, and verified 100% 16 KiB `PT_LOAD` ELF compliance.
+- **iOS (`arm64`):**
+  - Isolated launcher Title BGM decoding via local `SchoolDaysGpkArchive` instances (never touching the global gameplay VFS mount) with `decodeQueue` drain on dismiss.
+  - Added full `AVAudioSession` interruption, route-change, and `AVAudioEngine` configuration-change recovery.
+  - Added background pause/resume lifecycle hooks, `SDL_HINT_MAIN_CALLBACK_RATE` frame pacing, safe landscape orientation handoff, error recovery back to the launcher on launch failure, non-blocking async first-run provisioning, MetalFX availability fallback + render-scale clamping, security-scoped bookmark cleanup (`deinit`), and ISO-8859-1 `\r`-safe `Config.DAT`.
+
+### Expected Retail Behaviors (Clarified — Not Bugs)
+- Selecting **4:3** aspect ratio in widescreen fullscreen stretches/squashes horizontally, matching the original Windows *School Days HQ v1.02* retail behavior.
+- **Feel meter** bars extending slightly past the meter edge at very high character affinity values matches the original retail behavior.
+
+---
+
+## [v1.00 — Update 1 (Linux Audio & Cross-Distro Fix)] — 2026-12-06
+
+**Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `df865f10`) · **Platforms updated:** Linux (`x86_64`, `arm64`).
+
+- **Fixed `No available audio device` startup crash on Linux ([#1](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/issues/1)):** switched Linux builds from vcpkg's minimal SDL3 build to pinned SDL3/SDL3_ttf submodules with **all Linux audio and display backends dynamically loaded via `dlopen()`** (`PipeWire`, `PulseAudio`, `ALSA`, `JACK`, `sndio`, `OSS`, native `Wayland` + `libdecor`, and full `X11`; `libSDL3.so` `DT_NEEDED` = `libc` + `libm` only).
+- **Broader distro compatibility (`glibc 2.35+`):** migrated Linux CI from Ubuntu 24.04 (`glibc 2.39`) to Ubuntu 22.04 (`glibc 2.35` / `GLIBCXX 3.4.30`) for compatibility across Arch Linux, Fedora, Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Pop!_OS 22.04+, openSUSE, and SteamOS.
+- **Headless / no-audio resilience:** added automatic last-resort silent `dummy` audio driver fallback so the game never aborts on systems without an active audio daemon.
+
+---
+
+## [v1.00 — Initial Release] — 2026-12-06
+
+**Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `fcd0c940`).
+
+- Initial clean player (`DIST`) release of **School Days HQ v1.02 — Kotonoha Port v1.00** across **5 platforms** (7 ZIP packages + standalone signed Android APK + optional `LxH.GPK` add-on):
+  - Windows (`x86_64`), macOS (`arm64` & `x86_64`), Linux (`x86_64` & `arm64`), Android (`arm64-v8a`), and iOS (`arm64` unsigned IPA + Xcode Simulator).
+- Embedded runtime assets & Display Options overlay (`KTNH_ASSETS_V1` on Linux ELF64 / macOS Mach-O; compiled-in on Windows `.exe` / Android APK), 5-language launcher (`EN`, `PT-BR`, `ES`, `RU`, `zh-CN`), 10 JSON + 9 translated GPK overlays, 198 forced-subtitle v4 `.ass` tracks, GPU upscaling (`MetalFX` / `MPV-GLSL` / `Linear`), and opt-in Discord Rich Presence.

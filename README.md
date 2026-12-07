@@ -35,6 +35,8 @@
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>
   &nbsp;&middot;&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+  &nbsp;&middot;&nbsp;
   <a href="docs/BUILD-AUDIT.md">Build Audit</a>
 </p>
 
@@ -210,7 +212,7 @@ Updating the game folder or app package preserves your saves (`Save/`, `GlobalFl
   ```
 
 #### Source Code &amp; Licenses
-- **Engine &amp; Port Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `df865f10`) — MIT License ([`LICENSE`](LICENSE)).
+- **Engine &amp; Port Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `6505ed93`) — MIT License ([`LICENSE`](LICENSE)).
 - **Third-Party Notices:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the unified `licenses/` folder shipped inside every release ZIP (SDL3, SDL3_ttf, FFmpeg, libass, FreeType, FriBidi, HarfBuzz, json-c, libiconv, libpng, zlib, Brotli, bzip2, PlutoVG, PlutoSVG, Anime4K, ArtCNN, and Discord Social SDK notices on Android).
 
 </details>
