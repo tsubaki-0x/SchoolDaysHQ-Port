@@ -10,6 +10,22 @@ Starting with [`v1.0.1`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/release
 
 ---
 
+## [v1.0.2] — 2026-12-13
+
+**Release:** [`v1.0.2`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.0.2) · **Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `db3f15b4`) · **Platforms updated:** Windows (`x86_64`), Android (`arm64-v8a`), macOS (`arm64`, `x86_64`), Linux (`x86_64`, `arm64`), iOS (`arm64`).
+
+### Fixed
+- **Brazilian Portuguese (`Script - Brazilian.GPK` & `pt-BR.json`):** completed a 100% line-by-line audit against retail English `Script.GPK` (`30,968` KTRF dialogue/choice slots across `1,855` scenes), fixing **`1,032` text and choice slots** across `551` scenes (contextual MTL corrections, Kotonoha/Sekai/Makoto voice & register consistency, ambiguous/inverted choices, dropped lines, and `22` restored `field[1]` speaker tags for `styles.ass`), bringing `pt-BR.json` into 1:1 GPK parity and removing `121` stale fallback keys.
+- **Russian (`Script - Russian.GPK` & `ru.json`):** completed a 3-layer deep audit (100% line-by-line + 14 deterministic scanners + 100% of all `485/485` `SetSELECT` choices), fixing **`670` GPK / `667` JSON slots** across `430` scenes — including `41` choices (such as the literal `Yes`/`No` route swap in `05-a0-h00`), restoring `2` dropped email/quote blocks (`04-se-d04`, `05-a2-b00`) and `200+` dropped `....^` spoken dialogue lines, eliminating all `6` mid-line `^` ORS markers, `12` Latin-in-Cyrillic homoglyphs, `3` Japanese residual characters, and `81` orphan keys while preserving the engine-authorized extra voice subtitle `03-kb-d10:L29`.
+- **Simplified Chinese (`Script - chinese-compatible.GPK` & `zh-CN.json`):** re-aligned both shifted scenes (`05-se-g00` Node `1830`, `52` lines shifted `+1`; `05-5o-g04` Node `1353`, `8` lines shifted `-1`), replaced all `13` Japanese Hiragana/Katakana leaks, and restored the elided desk note (`00-00-a03:L15`) in 1:1 GPK↔JSON parity.
+- **Spanish (`Script - Spanish.GPK` & `es.json`):** re-aligned `4` shifted/swapped scenes (`04-kc-e01` 7-line cyclic rotation, `01-1s-h00` 2-line shift, `04-sa-l08` Sekai/Setsuna swap, `03-kb-o03` Kotonoha/Makoto swap), fixed `2` literal-newline GPK↔JSON drifts (`00-00-f00`, `01-00-a00`), restored `3` omitted/misaligned lines (`01-1s-b00`, `01-1s-g00`, `05-a2-b00`), normalized `es.json` to `LF`, and removed `269` legacy LxH orphan keys (already handled by `es-lxh.json`).
+
+### Changed
+- **Safe automatic translation upgrades on Android & iOS (`SchoolDaysProvisioning.java` & `SchoolDaysIOSProvisioning.swift`):** first-run provisioning now bundles all updated `v1.0.2` translations (`219` files) and atomically upgrades untouched official `v1.0.0`/`v1.0.1` translation files matched by exact SHA-256 hash — while strictly preserving any custom user-edited translation files (covered by automated regression testing in `SchoolDaysIOSSelfTest.swift` on real `arm64` iOS Simulator).
+- **Unified Semantic Versioning (`1.0.2`) across all 5 platforms:** synchronized package names, Windows PE `VS_VERSION_INFO` (`1.0.2`), macOS `CFBundleShortVersionString` (`1.0.2`), iOS `MARKETING_VERSION = 1.0.2` / `CURRENT_PROJECT_VERSION = 1000200`, and Android `versionName = 1.0.2-dist` / `versionCode = 1000200` (preserving the exact same Android signing key `5fd02870...` for seamless upgrades without losing saves).
+
+---
+
 ## [v1.0.1] — 2026-12-07
 
 **Release:** [`v1.0.1`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.0.1) · **Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `9330a691`) · **Platforms updated:** Windows (`x86_64`), Android (`arm64-v8a`), macOS (`arm64`, `x86_64`), Linux (`x86_64`, `arm64`), iOS (`arm64`).
