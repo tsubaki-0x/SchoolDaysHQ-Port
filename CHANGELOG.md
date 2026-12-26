@@ -10,6 +10,22 @@ Starting with [`v1.0.1`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/release
 
 ---
 
+## [v1.0.3] — 2026-12-25
+
+**Release:** [`v1.0.3`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.0.3) · **Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `af423730`) · **Platforms updated:** Windows (`x86_64`), Android (`arm64-v8a`), macOS (`arm64`, `x86_64`), Linux (`x86_64`, `arm64`), iOS (`arm64`).
+
+### Fixed
+- **Replay Data (`PlayData`) 100% retail `SCHOOLDAYS HQ.exe` v1.02 parity (`FUN_00431740`) across all 5 platforms:**
+  - **Continuous "movie mode" choice replay:** kept the native `+0x98` replay latch armed across automatic `tag4` choice replays at `SetSELECT` `endTick` instead of consuming it on the first choice (`00-00-A03`), so every recorded choice along the entire route replays automatically to the ending.
+  - **Authentic `SetSELECT` timing, `AUTO` precedence & manual takeover:** removed the premature instant commit at `SetSELECT` `startTick` so choice prompts display normally; at `endTick`, recorded `tag4` choices take precedence even over `AUTO` mode (`+0x134`), while manually clicking an option before `endTick` commits the player's override and disarms Replay Data (`vtable +0x94(0)`), restoring interactive control for subsequent choices.
+  - **Speed override, HUD badge, Feel meter, Episode telops & L×H parity:** gated the `1x` speed override on `SetSELECT` open to `!config.autoMode`; synced the top-bar **`REPLAY`** indicator badge with `ChoiceReplayLatchArmed()` so it clears immediately upon manual takeover; enabled Feel meter animations (`001`/`002` + `SeUp`/`SeDown`), Episode 1–6 telops, and L×H epilogue fades during Replay Data (keeping them disabled only in isolated H-Scene Replay); and auto-resolved `BlockedChoice` in `SchoolDaysPlayDataSession::AdvanceAfterSceneEnd()`.
+  - **Automated regression coverage:** expanded `SchoolDaysPlayDataSessionTest` (multi-choice `tag4` replay across 2 real physical choices, `AUTO` override, manual disarm, `RestartFromRecordedChoiceOracle`, `BlockedChoice`) and `SchoolDaysNextChoiceRuntimeTest` (`TestPlayDataChoiceParityAndAutoPrecedence`), plus live real-GPU Windows QA.
+
+### Changed
+- **Unified Semantic Versioning (`1.0.3`) across all 5 platforms:** synchronized package names, Windows PE `VS_VERSION_INFO` (`1.0.3`), macOS `CFBundleShortVersionString` (`1.0.3`), iOS `MARKETING_VERSION = 1.0.3` / `CURRENT_PROJECT_VERSION = 1000300`, and Android `versionName = 1.0.3-dist` / `versionCode = 1000300` (preserving the exact same Android signing key `5fd02870...` for seamless upgrades without losing saves).
+
+---
+
 ## [v1.0.2] — 2026-12-13
 
 **Release:** [`v1.0.2`](https://github.com/tsubaki-0x/SchoolDaysHQ-Port/releases/tag/v1.0.2) · **Source:** [`tsubaki-0x/Kotonoha`](https://github.com/tsubaki-0x/Kotonoha) (`hybrid` @ `db3f15b4`) · **Platforms updated:** Windows (`x86_64`), Android (`arm64-v8a`), macOS (`arm64`, `x86_64`), Linux (`x86_64`, `arm64`), iOS (`arm64`).
